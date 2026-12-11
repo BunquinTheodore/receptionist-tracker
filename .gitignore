@@ -9,3 +9,6 @@ Thumbs.db
 leads-*.csv
 daily-feedback-*.csv
 *firebase-adminsdk*.json
+
+.vercel
+.env*.local
