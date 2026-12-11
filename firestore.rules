@@ -1,0 +1,58 @@
+rules_version = '2';
+// TESTING ONLY: no sign in. Anyone with the link can read and change this data
+// until the date below. Add Firebase Auth before entering real customers.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function testing() { return request.time < timestamp.date(2027, 1, 10); }
+    function validLead(d, id) {
+      return d.keys().hasOnly(['date', 'brand', 'name', 'source', 'ad', 'channel', 'service', 'receptionist', 'status', 'booking', 'bookingDate', 'metaOrder', 'orderAmount', 'payment', 'collected', 'reason', 'followUp', 'notes', 'id', 'createdAt', 'updatedAt'])
+        && d.id == id
+        && d['date'] is string && d['date'].size() <= 40
+        && d['brand'] is string && d['brand'].size() <= 80
+        && d['name'] is string && d['name'].size() <= 120
+        && d['source'] is string && d['source'].size() <= 40
+        && d['ad'] is string && d['ad'].size() <= 200
+        && d['channel'] is string && d['channel'].size() <= 40
+        && d['service'] is string && d['service'].size() <= 200
+        && d['receptionist'] is string && d['receptionist'].size() <= 80
+        && d['status'] is string && d['status'].size() <= 40
+        && d['booking'] is string && d['booking'].size() <= 40
+        && d['bookingDate'] is string && d['bookingDate'].size() <= 40
+        && d['metaOrder'] is string && d['metaOrder'].size() <= 40
+        && (d['orderAmount'] == null || d['orderAmount'] is number)
+        && d['payment'] is string && d['payment'].size() <= 40
+        && (d['collected'] == null || d['collected'] is number)
+        && d['reason'] is string && d['reason'].size() <= 40
+        && d['followUp'] is string && d['followUp'].size() <= 40
+        && d['notes'] is string && d['notes'].size() <= 2000;
+    }
+    function validFeedback(d, id) {
+      return d.keys().hasOnly(['date', 'brand', 'receptionist', 'questions', 'objections', 'adsMentioned', 'suggestion', 'needsHelp', 'id', 'createdAt', 'updatedAt'])
+        && d.id == id
+        && d['date'] is string && d['date'].size() <= 40
+        && d['brand'] is string && d['brand'].size() <= 80
+        && d['receptionist'] is string && d['receptionist'].size() <= 80
+        && d['questions'] is string && d['questions'].size() <= 2000
+        && d['objections'] is string && d['objections'].size() <= 2000
+        && d['adsMentioned'] is string && d['adsMentioned'].size() <= 2000
+        && d['suggestion'] is string && d['suggestion'].size() <= 2000
+        && d['needsHelp'] is string && d['needsHelp'].size() <= 2000;
+    }
+
+    match /leads/{id} {
+      allow read, delete: if testing();
+      allow create, update: if testing() && validLead(request.resource.data, id);
+    }
+    match /feedback/{id} {
+      allow read, delete: if testing();
+      allow create, update: if testing() && validFeedback(request.resource.data, id);
+    }
+    match /settings/lists {
+      allow read: if testing();
+      allow write: if testing()
+        && request.resource.data.keys().hasOnly(['brands', 'receptionists'])
+        && request.resource.data.brands is list && request.resource.data.brands.size() <= 100
+        && request.resource.data.receptionists is list && request.resource.data.receptionists.size() <= 100;
+    }
+  }
+}

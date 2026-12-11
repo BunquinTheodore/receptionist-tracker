@@ -1,0 +1,11 @@
+node_modules/
+.vercel/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+*-backup-*.json
+leads-*.csv
+daily-feedback-*.csv
+*firebase-adminsdk*.json
