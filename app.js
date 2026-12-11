@@ -6,7 +6,7 @@ import { renderDashboard } from './dashboard.js';
 import { renderFeedback } from './feedback.js';
 import { renderGuide } from './guide.js';
 
-const VIEWS = { leads: renderLeads, dashboard: renderDashboard, feedback: renderFeedback, guide: renderGuide };
+const VIEWS = { dashboard: renderDashboard, leads: renderLeads, feedback: renderFeedback, guide: renderGuide };
 const MESSAGE_MS = 5000;
 
 const store = createFirestoreStore();
@@ -14,7 +14,7 @@ const main = document.getElementById('main');
 const messageEl = document.getElementById('message');
 const errorEl = document.getElementById('storage-error');
 let data = emptyData();
-let tab = 'leads';
+let tab = 'dashboard';
 let messageTimer = 0;
 let loaded = false;
 let stale = false;
@@ -92,7 +92,7 @@ function wireTabs() {
   tabs.forEach((b, i) => {
     b.addEventListener('click', () => selectTab(b.dataset.tab));
     b.addEventListener('keydown', (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (!step) return;
       e.preventDefault();
       selectTab(tabs[(i + step + tabs.length) % tabs.length].dataset.tab, true);

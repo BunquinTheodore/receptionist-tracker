@@ -197,3 +197,18 @@ legend + * { clear: both; }
 }
 
 .site-note { padding-top: var(--s3); padding-bottom: var(--s4); font-size: 13px; color: var(--muted); }
+
+/* Sidebar on wide screens */
+@media (min-width: 901px) {
+  body { padding-left: 248px; }
+  .top { position: fixed; inset: 0 auto 0 0; width: 248px; overflow-y: auto; z-index: 5; }
+  .top-inner { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: var(--s4); padding: var(--s4) var(--s2); }
+  .brand-name { padding: 0 var(--s2); }
+  .tabs { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+  .top .tabs button { text-align: left; min-height: 48px; border: 0; border-radius: var(--radius); }
+  .top .tabs button:hover { background: rgba(255, 255, 255, 0.1); }
+  .top .tabs button[aria-selected="true"] { background: var(--bg); color: var(--accent); }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
